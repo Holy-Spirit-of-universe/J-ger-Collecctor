@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://jt7fsyi7nacy"]
+
+[ext_resource type="FontFile" uid="uid://fcmja7wgpv5s" path="res://Fonts/BormusSPDemo-Bold.otf" id="1_l2mpd"]
+[ext_resource type="Texture2D" uid="uid://brbxt11jurjc4" path="res://Textures/pause_screen.jpg" id="1_o80xk"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_l2mpd"]
+font = ExtResource("1_l2mpd")
+font_size = 85
+font_color = Color(0, 0, 0, 1)
+outline_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ti347"]
+bg_color = Color(0.9738557, 0.31588957, 0, 1)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_color = Color(0.22341615, 0.5593966, 0.17712799, 1)
+border_blend = true
+corner_radius_top_left = 50
+corner_radius_bottom_right = 50
+
+[node name="Pause" type="Control" unique_id=344455191]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1152.0
+offset_bottom = -648.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="." unique_id=1315390166]
+top_level = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.5
+offset_top = -285.245
+offset_right = 140.50055
+offset_bottom = -179.245
+grow_horizontal = 2
+grow_vertical = 2
+text = "PAUSE"
+label_settings = SubResource("LabelSettings_l2mpd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseScreen" type="Sprite2D" parent="." unique_id=914022529]
+modulate = Color(0.6356338, 0.6356338, 0.6356338, 0.8235294)
+show_behind_parent = true
+position = Vector2(576, 324)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_o80xk")
+
+[node name="Button" type="Button" parent="." unique_id=1909969042]
+layout_mode = 1
+offset_left = 145.0
+offset_top = 161.0
+offset_right = 379.00226
+offset_bottom = 220.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.19898656, 0.21719417, 0.2128385, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_l2mpd")
+theme_override_font_sizes/font_size = 29
+theme_override_styles/normal = SubResource("StyleBoxFlat_ti347")
+text = "Продолжить"
+
+[node name="Button2" type="Button" parent="." unique_id=1103578804]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 241.0
+offset_right = 457.0
+offset_bottom = 300.00018
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.19898656, 0.21719417, 0.2128385, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_l2mpd")
+theme_override_font_sizes/font_size = 29
+theme_override_styles/normal = SubResource("StyleBoxFlat_ti347")
+text = "В главное меню"
+
+[node name="Button3" type="Button" parent="." unique_id=1205676939]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 387.13
+offset_right = 379.0
+offset_bottom = 446.1302
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.19898656, 0.21719417, 0.2128385, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_l2mpd")
+theme_override_font_sizes/font_size = 29
+theme_override_styles/normal = SubResource("StyleBoxFlat_ti347")
+text = "Выйти из игры"

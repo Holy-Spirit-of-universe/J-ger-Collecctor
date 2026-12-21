@@ -1,0 +1,222 @@
+[gd_scene format=3 uid="uid://cjc0neuryh4tr"]
+
+[ext_resource type="Texture2D" uid="uid://pcwc1byw4yma" path="res://Textures/Ground068_4K-JPG/Ground068_4K-JPG_Color.jpg" id="1_0n3wm"]
+[ext_resource type="Image" uid="uid://b4xbro7u54bno" path="res://Main/Heightmap_0_0.res" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://c180hlf1rn583" path="res://Textures/Ground068_4K-JPG/Ground068_4K-JPG_NormalGL.jpg" id="2_qnost"]
+[ext_resource type="Texture2D" uid="uid://csrxe70w4fkty" path="res://Textures/Ground068_4K-JPG/Ground068_4K-JPG_Roughness.jpg" id="3_wnkbs"]
+[ext_resource type="Texture2D" uid="uid://cteifpbtu204k" path="res://Textures/aerial_rocks_02_4k/textures/aerial_rocks_02_diff_4k.jpg" id="4_f6a44"]
+[ext_resource type="Texture2D" uid="uid://boieysdfvr4r2" path="res://Textures/aerial_rocks_02_4k/textures/aerial_rocks_02_nor_gl_4k.jpg" id="5_0cbny"]
+[ext_resource type="Image" uid="uid://f4ll4lkt7nc7" path="res://Main/Splatmap_0_0_0.res" id="6_4k2k6"]
+[ext_resource type="Texture2D" uid="uid://c7ol3m7qeu3a" path="res://Textures/aerial_rocks_02_4k/textures/aerial_rocks_02_rough_4k.jpg" id="6_hrvbo"]
+[ext_resource type="PackedScene" uid="uid://dfmbskesxp7hb" path="res://3D-2D models/SnowySpruce.gltf" id="7_4w656"]
+[ext_resource type="Texture2D" uid="uid://bd3wakwu32kan" path="res://Textures/Snow001_4K-JPG/Snow001_4K-JPG_Color.jpg" id="7_dg77c"]
+[ext_resource type="Texture2D" uid="uid://bqtycack7nvc2" path="res://Textures/Snow001_4K-JPG/Snow001_4K-JPG_NormalGL.jpg" id="8_ycdy4"]
+[ext_resource type="Texture2D" uid="uid://c2a25vkoghe8i" path="res://Textures/Snow001_4K-JPG/Snow001_4K-JPG_Roughness.jpg" id="9_w48qg"]
+[ext_resource type="Image" uid="uid://bsbek55d7qc4s" path="res://Main/Snow_0_0.res" id="11_0n3wm"]
+[ext_resource type="Image" uid="uid://cxglyewfwsk6g" path="res://Main/Object_0_0_0.res" id="12_e71vb"]
+[ext_resource type="Image" uid="uid://b8w2lws3tfq5m" path="res://Main/Water_0_0.res" id="12_ok6jj"]
+[ext_resource type="Image" uid="uid://ysxmogimejo7" path="res://Main/Heightmap_0_-1.res" id="13_ryguw"]
+[ext_resource type="Image" uid="uid://lyuoysgjpnvk" path="res://Main/Splatmap_0_-1_0.res" id="14_d13ii"]
+[ext_resource type="Image" uid="uid://c572u1juv8jx" path="res://Main/Heightmap_-1_-1.res" id="15_1u8w0"]
+[ext_resource type="Image" uid="uid://duem85pm17ej3" path="res://Main/Water_-1_0.res" id="15_facbu"]
+[ext_resource type="Image" uid="uid://bbb2qvae456lt" path="res://Main/Snow_-1_0.res" id="15_qnost"]
+[ext_resource type="Image" uid="uid://15r3qqxu7xi8" path="res://Main/Splatmap_-1_-1_0.res" id="16_0odxb"]
+[ext_resource type="Image" uid="uid://bouxgbxmxrii4" path="res://Main/Heightmap_-1_0.res" id="17_lswn8"]
+[ext_resource type="Image" uid="uid://dkb38npprjxd7" path="res://Main/Object_-1_0_0.res" id="17_rnkwl"]
+[ext_resource type="Image" uid="uid://csh237aixs4ei" path="res://Main/Splatmap_-1_0_0.res" id="18_a6jrf"]
+[ext_resource type="Image" uid="uid://dk6f1dco6l80g" path="res://Main/Water_-1_1.res" id="18_b1qrp"]
+[ext_resource type="Image" uid="uid://bum23b1yfx04h" path="res://Main/Snow_-1_1.res" id="19_wnkbs"]
+[ext_resource type="Image" uid="uid://ds0b78hnr42dk" path="res://Main/Heightmap_-1_1.res" id="19_xuqvo"]
+[ext_resource type="Image" uid="uid://dxaecj3lnu04e" path="res://Main/Splatmap_-1_1_0.res" id="20_qsp4k"]
+[ext_resource type="Image" uid="uid://cyltbgk35oc35" path="res://Main/Water_0_1.res" id="21_come4"]
+[ext_resource type="Image" uid="uid://bbed05wm4cbhw" path="res://Main/Heightmap_0_1.res" id="21_kq58d"]
+[ext_resource type="Image" uid="uid://dssbcy1kwnoei" path="res://Main/Heightmap_1_1.res" id="22_a6jrf"]
+[ext_resource type="Image" uid="uid://ckwlfpq5ph0sj" path="res://Main/Splatmap_0_1_0.res" id="22_seu75"]
+[ext_resource type="Image" uid="uid://cyj1tpjxawfvp" path="res://Main/Object_-1_1_0.res" id="22_vke2r"]
+[ext_resource type="Image" uid="uid://tipnettdjbio" path="res://Main/Snow_0_1.res" id="23_f6a44"]
+[ext_resource type="Image" uid="uid://dbe7eo2cbiums" path="res://Main/Splatmap_1_1_0.res" id="23_xuqvo"]
+[ext_resource type="Image" uid="uid://b3adrepiqb41w" path="res://Main/Water_0_-1.res" id="24_h8e4i"]
+[ext_resource type="Image" uid="uid://c7b1ithjbheoo" path="res://Main/Heightmap_1_0.res" id="24_qsp4k"]
+[ext_resource type="Image" uid="uid://24k2n2o3lnad" path="res://Main/Splatmap_1_0_0.res" id="25_kq58d"]
+[ext_resource type="Image" uid="uid://dssi6cjgecbmk" path="res://Main/Heightmap_1_-1.res" id="26_seu75"]
+[ext_resource type="Image" uid="uid://cskx41g68hnlf" path="res://Main/Snow_0_-1.res" id="27_0cbny"]
+[ext_resource type="Image" uid="uid://bwh5mvkasbtik" path="res://Main/Water_-1_-1.res" id="27_4lmeg"]
+[ext_resource type="Image" uid="uid://b6dv3j25prml" path="res://Main/Splatmap_1_-1_0.res" id="27_htxhm"]
+[ext_resource type="Image" uid="uid://drcupfku7i4ha" path="res://Main/Object_0_1_0.res" id="27_uit24"]
+[ext_resource type="Image" uid="uid://dt7by7yqp1j0q" path="res://Main/Water_1_1.res" id="30_0cp0l"]
+[ext_resource type="Image" uid="uid://cxm1dkyit4dey" path="res://Main/Snow_-1_-1.res" id="31_hrvbo"]
+[ext_resource type="Image" uid="uid://cg6o5gj7ih30c" path="res://Main/Object_0_-1_0.res" id="32_ruth0"]
+[ext_resource type="Image" uid="uid://dxkiak4uat6cv" path="res://Main/Water_1_0.res" id="33_d2t1y"]
+[ext_resource type="Image" uid="uid://b3fppausb7gti" path="res://Main/Snow_1_1.res" id="35_uypp3"]
+[ext_resource type="Image" uid="uid://br8uvelxx03im" path="res://Main/Water_1_-1.res" id="36_gngh3"]
+[ext_resource type="Image" uid="uid://b4f0gdlg42xaq" path="res://Main/Object_-1_-1_0.res" id="37_rm4vd"]
+[ext_resource type="Image" uid="uid://wgnexkygbk07" path="res://Main/Snow_1_0.res" id="39_blkrb"]
+[ext_resource type="Image" uid="uid://dpqtew5tsxq3b" path="res://Main/Object_1_1_0.res" id="42_pjyto"]
+[ext_resource type="Image" uid="uid://1a73jvwjdyu6" path="res://Main/Snow_1_-1.res" id="43_abqjc"]
+[ext_resource type="Image" uid="uid://b7dmk3n8q8vea" path="res://Main/Object_1_0_0.res" id="47_sm6fg"]
+[ext_resource type="Image" uid="uid://bdif2xsgutg0b" path="res://Main/Object_1_-1_0.res" id="52_b17eg"]
+[ext_resource type="PackedScene" uid="uid://vmpnuosfe68u" path="res://3D-2D models/house/scene.gltf" id="56_e71vb"]
+[ext_resource type="PackedScene" uid="uid://pqs5y4d4fh3m" path="res://3D-2D models/animated_fire/scene.gltf" id="57_rnkwl"]
+
+[sub_resource type="Environment" id="Environment_vivmo"]
+
+[sub_resource type="TextureSetResource" id="TextureSetResource_h2yge"]
+albedoTexture = ExtResource("1_0n3wm")
+normalTexture = ExtResource("2_qnost")
+roughnessTexture = ExtResource("3_wnkbs")
+textureDetail = -7
+triplanar = true
+
+[sub_resource type="TextureSetResource" id="TextureSetResource_7mycd"]
+albedoTexture = ExtResource("4_f6a44")
+normalTexture = ExtResource("5_0cbny")
+roughnessTexture = ExtResource("6_hrvbo")
+textureDetail = -7
+triplanar = true
+
+[sub_resource type="TextureSetsResource" id="TextureSetsResource_vh508"]
+textureSets = Array[TextureSetResource]([SubResource("TextureSetResource_h2yge"), SubResource("TextureSetResource_7mycd")])
+
+[sub_resource type="ObjectDefinitionResource" id="ObjectDefinitionResource_blkrb"]
+objectFrequency = 15
+randomRange = 10.0
+randomRotation = true
+randomSize = true
+randomSizeFactorMin = 3.0
+randomSizeFactorMax = 15.0
+objectScenes = Array[PackedScene]([ExtResource("7_4w656")])
+
+[sub_resource type="ObjectResource" id="ObjectResource_uypp3"]
+definition = SubResource("ObjectDefinitionResource_blkrb")
+
+[sub_resource type="WaterResource" id="WaterResource_k14vo"]
+waterColor = Color(0.09046199, 0.23078728, 0.26693347, 1)
+waterFresnelColor = Color(5.2943824e-07, 0.19467503, 0.16041017, 1)
+
+[sub_resource type="SnowResource" id="SnowResource_jq2sk"]
+snowFactor = 2.0
+snowColorTexture = ExtResource("7_dg77c")
+snowColorNormal = ExtResource("8_ycdy4")
+snowColorRoughness = ExtResource("9_w48qg")
+snowColorDetail = 50.0
+
+[sub_resource type="ZoneResource" id="ZoneResource_jq2sk"]
+heightMapImage = ExtResource("1_ig7tw")
+splatmapsImage = Array[Image]([ExtResource("6_4k2k6")])
+objectsImage = Array[Image]([ExtResource("12_e71vb")])
+waterImage = ExtResource("12_ok6jj")
+snowImage = ExtResource("11_0n3wm")
+
+[sub_resource type="ZoneResource" id="ZoneResource_4k2k6"]
+zonePosition = Vector2i(-1, 0)
+heightMapImage = ExtResource("17_lswn8")
+splatmapsImage = Array[Image]([ExtResource("18_a6jrf")])
+objectsImage = Array[Image]([ExtResource("17_rnkwl")])
+waterImage = ExtResource("15_facbu")
+snowImage = ExtResource("15_qnost")
+
+[sub_resource type="ZoneResource" id="ZoneResource_0rl1p"]
+zonePosition = Vector2i(-1, 1)
+heightMapImage = ExtResource("19_xuqvo")
+splatmapsImage = Array[Image]([ExtResource("20_qsp4k")])
+objectsImage = Array[Image]([ExtResource("22_vke2r")])
+waterImage = ExtResource("18_b1qrp")
+snowImage = ExtResource("19_wnkbs")
+
+[sub_resource type="ZoneResource" id="ZoneResource_ok6jj"]
+zonePosition = Vector2i(0, 1)
+heightMapImage = ExtResource("21_kq58d")
+splatmapsImage = Array[Image]([ExtResource("22_seu75")])
+objectsImage = Array[Image]([ExtResource("27_uit24")])
+waterImage = ExtResource("21_come4")
+snowImage = ExtResource("23_f6a44")
+
+[sub_resource type="ZoneResource" id="ZoneResource_facbu"]
+zonePosition = Vector2i(0, -1)
+heightMapImage = ExtResource("13_ryguw")
+splatmapsImage = Array[Image]([ExtResource("14_d13ii")])
+objectsImage = Array[Image]([ExtResource("32_ruth0")])
+waterImage = ExtResource("24_h8e4i")
+snowImage = ExtResource("27_0cbny")
+
+[sub_resource type="ZoneResource" id="ZoneResource_b1qrp"]
+zonePosition = Vector2i(-1, -1)
+heightMapImage = ExtResource("15_1u8w0")
+splatmapsImage = Array[Image]([ExtResource("16_0odxb")])
+objectsImage = Array[Image]([ExtResource("37_rm4vd")])
+waterImage = ExtResource("27_4lmeg")
+snowImage = ExtResource("31_hrvbo")
+
+[sub_resource type="ZoneResource" id="ZoneResource_come4"]
+zonePosition = Vector2i(1, 1)
+heightMapImage = ExtResource("22_a6jrf")
+splatmapsImage = Array[Image]([ExtResource("23_xuqvo")])
+objectsImage = Array[Image]([ExtResource("42_pjyto")])
+waterImage = ExtResource("30_0cp0l")
+snowImage = ExtResource("35_uypp3")
+
+[sub_resource type="ZoneResource" id="ZoneResource_h8e4i"]
+zonePosition = Vector2i(1, 0)
+heightMapImage = ExtResource("24_qsp4k")
+splatmapsImage = Array[Image]([ExtResource("25_kq58d")])
+objectsImage = Array[Image]([ExtResource("47_sm6fg")])
+waterImage = ExtResource("33_d2t1y")
+snowImage = ExtResource("39_blkrb")
+
+[sub_resource type="ZoneResource" id="ZoneResource_4lmeg"]
+zonePosition = Vector2i(1, -1)
+heightMapImage = ExtResource("26_seu75")
+splatmapsImage = Array[Image]([ExtResource("27_htxhm")])
+objectsImage = Array[Image]([ExtResource("52_b17eg")])
+waterImage = ExtResource("36_gngh3")
+snowImage = ExtResource("43_abqjc")
+
+[sub_resource type="ZonesResource" id="ZonesResource_0cp0l"]
+zones = Array[ZoneResource]([SubResource("ZoneResource_jq2sk"), SubResource("ZoneResource_4k2k6"), SubResource("ZoneResource_0rl1p"), SubResource("ZoneResource_ok6jj"), SubResource("ZoneResource_facbu"), SubResource("ZoneResource_b1qrp"), SubResource("ZoneResource_come4"), SubResource("ZoneResource_h8e4i"), SubResource("ZoneResource_4lmeg")])
+
+[node name="Main" type="Node3D" unique_id=1921703618]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=972474154]
+environment = SubResource("Environment_vivmo")
+
+[node name="TerraBrush" type="TerraBrush" parent="." unique_id=1825077019]
+dataPath = "res://Main"
+zonesSize = 512
+lodLevels = 7
+lodRowsPerLevel = 120
+textureSets = SubResource("TextureSetsResource_vh508")
+slopeTexturing = true
+objects = Array[ObjectResource]([SubResource("ObjectResource_uypp3")])
+waterDefinition = SubResource("WaterResource_k14vo")
+snowDefinition = SubResource("SnowResource_jq2sk")
+terrainZones = SubResource("ZonesResource_0cp0l")
+physics_interpolation_mode = 2
+metadata/_edit_lock_ = false
+
+[node name="Sketchfab_Scene" parent="." unique_id=69701793 instance=ExtResource("56_e71vb")]
+transform = Transform3D(0.003, 0, 0, 0, 0.003, 0, 0, 0, 0.003, 120.895386, -1.3281736, 19.114098)
+
+[node name="Sketchfab_Scene2" parent="." unique_id=1904447777 instance=ExtResource("57_rnkwl")]
+transform = Transform3D(-2.2314664e-07, 0, 5.105, 0, 5.105, 0, -5.105, 0, -2.2314664e-07, 106.742836, 24.951384, 40.841312)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Sketchfab_Scene2" unique_id=798120213]
+transform = Transform3D(0.1958847, 0, 0.0008134679, 0, 0.19588639, 0, -0.0008134679, 0, 0.1958847, 0.075703144, 0.48339558, 0.44013023)
+light_color = Color(0.96572965, 0.53636914, 0.29418823, 1)
+light_energy = 16.0
+shadow_enabled = true
+shadow_reverse_cull_face = true
+distance_fade_enabled = true
+omni_range = 44.151646
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Sketchfab_Scene2" unique_id=1262453498]
+transform = Transform3D(0.1958847, 0, 0.0008134679, 0, 0.19588639, 0, -0.0008134679, 0, 0.1958847, 0.075703144, 0.48339558, -0.12413025)
+light_color = Color(0.96572965, 0.53636914, 0.29418823, 1)
+light_energy = 16.0
+shadow_enabled = true
+shadow_reverse_cull_face = true
+distance_fade_enabled = true
+omni_range = 44.151646
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=559489525]
+transform = Transform3D(1, 0, 0, 0, 0.0540789, 0.99853665, 0, -0.99853665, 0.0540789, 0, 138.32169, 0)
+light_color = Color(0, 0, 0, 1)
