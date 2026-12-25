@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bmv8kb00c1kwe"]
+
+[ext_resource type="Script" uid="uid://brny4ek7o02ls" path="res://Scripts/GameOver.cs" id="1_m5628"]
+
+[node name="GameOver" type="Control" unique_id=329750613]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m5628")
+
+[node name="Dimmer" type="ColorRect" parent="." unique_id=848223215]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TimerLabel" type="Label" parent="." unique_id=882218006]
+layout_mode = 0
+offset_left = 369.0
+offset_top = 532.0
+offset_right = 784.0
+offset_bottom = 574.0
+theme_override_font_sizes/font_size = 30
+text = "Игра завершится через N..."

@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://c5m4u5mg1j2kh"]
+
+[ext_resource type="PackedScene" uid="uid://ks4vbldct6vr" path="res://3D-2D models/Котёл.glb" id="1_fq6nq"]
+[ext_resource type="Shader" uid="uid://03bwkpauvw6j" path="res://Shaders/ripple.gdshader" id="2_fq6nq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uit24"]
+render_priority = 0
+shader = ExtResource("2_fq6nq")
+shader_parameter/speed = 3.0
+shader_parameter/amplitude = 0.08
+shader_parameter/frequency = 6.0
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_d1i7g"]
+emission_shape = 1
+emission_sphere_radius = 20.57
+direction = Vector3(0, 1, 0)
+spread = 15.0
+initial_velocity_min = 0.099999994
+initial_velocity_max = 0.29999998
+gravity = Vector3(0, 0.5, 0)
+scale_min = 0.049999997
+scale_max = 0.14999999
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ti347"]
+transparency = 1
+albedo_color = Color(0.44479597, 0.18770453, 0.16055623, 0.69803923)
+metallic = 1.0
+roughness = 0.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_wi8x2"]
+material = SubResource("StandardMaterial3D_ti347")
+radius = 0.2
+height = 0.4
+
+[node name="Котёл" unique_id=1669682412 instance=ExtResource("1_fq6nq")]
+
+[node name="Окружность" parent="." index="1" unique_id=2006976536]
+surface_material_override/0 = SubResource("ShaderMaterial_uit24")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." index="3" unique_id=58133285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 45.17141, 0)
+amount = 111
+lifetime = 1.5
+process_material = SubResource("ParticleProcessMaterial_d1i7g")
+draw_pass_1 = SubResource("SphereMesh_wi8x2")

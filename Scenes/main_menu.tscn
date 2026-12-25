@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://4p4hfqm6ijck"]
 
 [ext_resource type="Texture2D" uid="uid://dackrbv4gsmuf" path="res://Textures/main_menu_frames/frame-0001.png" id="1_4nkqq"]
+[ext_resource type="Script" uid="uid://u4yk7p4pxnmp" path="res://Scripts/MainMenu.cs" id="1_6dk6o"]
 [ext_resource type="Texture2D" uid="uid://bamswrnfl1y57" path="res://Textures/main_menu_frames/frame-0002.png" id="2_ehtkc"]
 [ext_resource type="Texture2D" uid="uid://b4buyhimosxrh" path="res://Textures/main_menu_frames/frame-0003.png" id="3_6dk6o"]
 [ext_resource type="Texture2D" uid="uid://dqiimxxyl4ug6" path="res://Textures/main_menu_frames/frame-0004.png" id="4_jr6u5"]
@@ -95,6 +96,12 @@ bg_color = Color(0.24313726, 0, 0.49803922, 0.74509805)
 corner_radius_top_left = 60
 corner_radius_bottom_right = 60
 
+[sub_resource type="LabelSettings" id="LabelSettings_6dk6o"]
+font = ExtResource("21_ehtkc")
+font_size = 85
+font_color = Color(0, 0, 0, 1)
+outline_size = 8
+
 [node name="MainMenu" type="Control" unique_id=92894482]
 layout_mode = 3
 anchors_preset = 15
@@ -102,10 +109,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_6dk6o")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1055024926]
-position = Vector2(576, 325.5)
-scale = Vector2(0.6, 0.53749996)
+position = Vector2(576, 323.99997)
+scale = Vector2(0.6, 0.54)
 sprite_frames = SubResource("SpriteFrames_wi8x2")
 frame = 6
 frame_progress = 0.0025550444
@@ -121,3 +129,58 @@ theme_override_fonts/font = ExtResource("21_ehtkc")
 theme_override_font_sizes/font_size = 35
 theme_override_styles/normal = SubResource("StyleBoxFlat_d1i7g")
 text = "Вернуться"
+
+[node name="Button2" type="Button" parent="." unique_id=403760979]
+layout_mode = 0
+offset_left = 133.0
+offset_top = 179.49
+offset_right = 379.0
+offset_bottom = 235.4899
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("21_ehtkc")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_d1i7g")
+text = "Выйти из игры"
+
+[node name="Button3" type="Button" parent="." unique_id=412478199]
+layout_mode = 0
+offset_left = 133.0
+offset_top = 245.51
+offset_right = 379.0
+offset_bottom = 301.51074
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("21_ehtkc")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_d1i7g")
+text = "Начать новую игру"
+
+[node name="Button4" type="Button" parent="." unique_id=205625885]
+layout_mode = 0
+offset_left = 133.0
+offset_top = 313.06
+offset_right = 379.0
+offset_bottom = 369.06003
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("21_ehtkc")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_d1i7g")
+text = "Настройки"
+
+[node name="Label" type="Label" parent="." unique_id=1597498657]
+top_level = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -376.5
+offset_top = -320.4
+offset_right = 376.5
+offset_bottom = -214.40051
+grow_horizontal = 2
+grow_vertical = 2
+text = "Главное меню"
+label_settings = SubResource("LabelSettings_6dk6o")
+horizontal_alignment = 1
+vertical_alignment = 1

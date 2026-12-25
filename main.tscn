@@ -2,7 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://pcwc1byw4yma" path="res://Textures/Ground068_4K-JPG/Ground068_4K-JPG_Color.jpg" id="1_0n3wm"]
 [ext_resource type="Image" uid="uid://b4xbro7u54bno" path="res://Main/Heightmap_0_0.res" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://cvedquo01rpu3" path="res://Scripts/Main.cs" id="1_pjyto"]
 [ext_resource type="Texture2D" uid="uid://c180hlf1rn583" path="res://Textures/Ground068_4K-JPG/Ground068_4K-JPG_NormalGL.jpg" id="2_qnost"]
+[ext_resource type="Shader" uid="uid://ddjxc4ttxk3o6" path="res://Shaders/sky.gdshader" id="2_sm6fg"]
 [ext_resource type="Texture2D" uid="uid://csrxe70w4fkty" path="res://Textures/Ground068_4K-JPG/Ground068_4K-JPG_Roughness.jpg" id="3_wnkbs"]
 [ext_resource type="Texture2D" uid="uid://cteifpbtu204k" path="res://Textures/aerial_rocks_02_4k/textures/aerial_rocks_02_diff_4k.jpg" id="4_f6a44"]
 [ext_resource type="Texture2D" uid="uid://boieysdfvr4r2" path="res://Textures/aerial_rocks_02_4k/textures/aerial_rocks_02_nor_gl_4k.jpg" id="5_0cbny"]
@@ -56,9 +58,55 @@
 [ext_resource type="Image" uid="uid://b7dmk3n8q8vea" path="res://Main/Object_1_0_0.res" id="47_sm6fg"]
 [ext_resource type="Image" uid="uid://bdif2xsgutg0b" path="res://Main/Object_1_-1_0.res" id="52_b17eg"]
 [ext_resource type="PackedScene" uid="uid://vmpnuosfe68u" path="res://3D-2D models/house/scene.gltf" id="56_e71vb"]
+[ext_resource type="Script" uid="uid://bfo63gf71i242" path="res://Scripts/DoorTeleport.cs" id="57_rm4vd"]
 [ext_resource type="PackedScene" uid="uid://pqs5y4d4fh3m" path="res://3D-2D models/animated_fire/scene.gltf" id="57_rnkwl"]
+[ext_resource type="Script" uid="uid://c2ilx1b6ce8pj" path="res://Scripts/FireScriptAnimation.cs" id="58_uit24"]
+[ext_resource type="PackedScene" uid="uid://c5m4u5mg1j2kh" path="res://Scenes/котёл.tscn" id="59_uit24"]
+[ext_resource type="PackedScene" uid="uid://c88m2n2ka3psk" path="res://Scenes/player.tscn" id="60_ruth0"]
+[ext_resource type="Script" uid="uid://cngtxx4mclxto" path="res://Scripts/WarmZone.cs" id="62_uatky"]
+[ext_resource type="PackedScene" uid="uid://dbn8mg6fbelcd" path="res://3D-2D models/japanese_winter/scene.gltf" id="64_b17eg"]
+[ext_resource type="Script" uid="uid://dm5m1op4twyx4" path="res://Scripts/TemperatureSystem.cs" id="65_ntx8l"]
+[ext_resource type="Texture2D" uid="uid://dwpwy4y86hg51" path="res://3D-2D models/Iory.png" id="67_wu3dr"]
+[ext_resource type="Texture2D" uid="uid://dmv032rhepcgq" path="res://3D-2D models/Kohey.png" id="68_cyx1q"]
+[ext_resource type="PackedScene" uid="uid://0dnnmi3livl" path="res://3D-2D models/femme_soule.glb" id="69_0dhbp"]
+
+[sub_resource type="Gradient" id="Gradient_sm6fg"]
+offsets = PackedFloat32Array(0, 0.15, 0.35, 0.5, 0.65, 0.8, 1)
+colors = PackedColorArray(0.43137255, 0.92156863, 0.72156864, 1, 0.3137255, 1, 0.74509805, 1, 0.3529412, 0.8627451, 1, 1, 0.54901963, 0.5882353, 1, 1, 0.74509805, 0.43137255, 1, 1, 0.6666667, 0.27450982, 0.78431374, 1, 0.15686275, 0.039215688, 0.3137255, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rqtf5"]
+gradient = SubResource("Gradient_sm6fg")
+
+[sub_resource type="Gradient" id="Gradient_cyx1q"]
+offsets = PackedFloat32Array(0.9661017, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_wu3dr"]
+noise_type = 0
+frequency = 0.1
+fractal_octaves = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1vm84"]
+width = 2048
+height = 1024
+noise = SubResource("FastNoiseLite_wu3dr")
+color_ramp = SubResource("Gradient_cyx1q")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ntx8l"]
+shader = ExtResource("2_sm6fg")
+shader_parameter/equirectangular_sky_texture = SubResource("NoiseTexture2D_1vm84")
+shader_parameter/color_gradient = SubResource("GradientTexture1D_rqtf5")
+shader_parameter/brightness = 1.7
+shader_parameter/speed = 0.14
+shader_parameter/height = 42.0
+shader_parameter/scale = 0.8
+
+[sub_resource type="Sky" id="Sky_pjyto"]
+sky_material = SubResource("ShaderMaterial_ntx8l")
 
 [sub_resource type="Environment" id="Environment_vivmo"]
+background_mode = 2
+sky = SubResource("Sky_pjyto")
 
 [sub_resource type="TextureSetResource" id="TextureSetResource_h2yge"]
 albedoTexture = ExtResource("1_0n3wm")
@@ -174,7 +222,42 @@ snowImage = ExtResource("43_abqjc")
 [sub_resource type="ZonesResource" id="ZonesResource_0cp0l"]
 zones = Array[ZoneResource]([SubResource("ZoneResource_jq2sk"), SubResource("ZoneResource_4k2k6"), SubResource("ZoneResource_0rl1p"), SubResource("ZoneResource_ok6jj"), SubResource("ZoneResource_facbu"), SubResource("ZoneResource_b1qrp"), SubResource("ZoneResource_come4"), SubResource("ZoneResource_h8e4i"), SubResource("ZoneResource_4lmeg")])
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_d1i7g"]
+size = Vector3(1810.7522, 4339.2466, 470.2355)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wi8x2"]
+size = Vector3(8.213753, 8.56237, 6.53389)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pjyto"]
+emission_shape = 3
+emission_box_extents = Vector3(500, 1, 500)
+direction = Vector3(0, -1, 0)
+spread = 20.0
+initial_velocity_min = 0.5
+initial_velocity_max = 1.5
+gravity = Vector3(0, -0.5, 0)
+scale_over_velocity_min = 0.049999997
+scale_over_velocity_max = 0.099999994
+collision_mode = 2
+collision_use_scale = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6t5aa"]
+transparency = 1
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 5.0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_sm6fg"]
+material = SubResource("StandardMaterial3D_6t5aa")
+size = Vector2(0.1, 0.1)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_d1i7g"]
+viewport_path = NodePath("Sprite3D/Sprite3D/SubViewport")
+
 [node name="Main" type="Node3D" unique_id=1921703618]
+script = ExtResource("1_pjyto")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=972474154]
 environment = SubResource("Environment_vivmo")
@@ -196,8 +279,38 @@ metadata/_edit_lock_ = false
 [node name="Sketchfab_Scene" parent="." unique_id=69701793 instance=ExtResource("56_e71vb")]
 transform = Transform3D(0.003, 0, 0, 0, 0.003, 0, 0, 0, 0.003, 120.895386, -1.3281736, 19.114098)
 
+[node name="DoorTeleport" type="Area3D" parent="Sketchfab_Scene" unique_id=609082075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2620.254, 4816.506, 6222.504)
+script = ExtResource("57_rm4vd")
+InsidePointPath = NodePath("InsidePoint")
+OutsidePointPath = NodePath("OutsidePoint")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/DoorTeleport" unique_id=725821829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.80078, 71.01758, 143.09277)
+shape = SubResource("BoxShape3D_d1i7g")
+
+[node name="InsidePoint" type="Marker3D" parent="Sketchfab_Scene/DoorTeleport" unique_id=154681350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2456.878, -1429.6367)
+
+[node name="OutsidePoint" type="Marker3D" parent="Sketchfab_Scene/DoorTeleport" unique_id=936496482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.9375, -2272.2307, 1757.0293)
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="Sketchfab_Scene" unique_id=1725903986]
+transform = Transform3D(14.275, 0, 0, 0, 14.275, 0, 0, 0, 14.275, -809.0742, 9332.751, 1691.3818)
+size = Vector3(604.9221, 1061.0808, 1260.9712)
+
+[node name="WarmZone" type="Area3D" parent="Sketchfab_Scene" unique_id=2138638300]
+transform = Transform3D(-7.438221e-05, 0, 1701.6667, 0, 1701.6667, 0, -1701.6667, 0, -7.438221e-05, -280.4336, 8759.853, 1394.8911)
+script = ExtResource("62_uatky")
+TempSystemPath = NodePath("../../TemperatureSystem")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/WarmZone" unique_id=577468545]
+transform = Transform3D(1, 0, 3.5527137e-15, 0, 1, 0, -3.5527137e-15, 0, 1, -0.084438324, -0.086970806, 0.11897278)
+shape = SubResource("BoxShape3D_wi8x2")
+
 [node name="Sketchfab_Scene2" parent="." unique_id=1904447777 instance=ExtResource("57_rnkwl")]
-transform = Transform3D(-2.2314664e-07, 0, 5.105, 0, 5.105, 0, -5.105, 0, -2.2314664e-07, 106.742836, 24.951384, 40.841312)
+transform = Transform3D(-2.2314664e-07, 0, 5.105, 0, 5.105, 0, -5.105, 0, -2.2314664e-07, 106.742836, 24.951384, 40.786148)
+script = ExtResource("58_uit24")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Sketchfab_Scene2" unique_id=798120213]
 transform = Transform3D(0.1958847, 0, 0.0008134679, 0, 0.19588639, 0, -0.0008134679, 0, 0.1958847, 0.075703144, 0.48339558, 0.44013023)
@@ -217,6 +330,119 @@ shadow_reverse_cull_face = true
 distance_fade_enabled = true
 omni_range = 44.151646
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=559489525]
-transform = Transform3D(1, 0, 0, 0, 0.0540789, 0.99853665, 0, -0.99853665, 0.0540789, 0, 138.32169, 0)
-light_color = Color(0, 0, 0, 1)
+[node name="OmniLight3D3" type="OmniLight3D" parent="Sketchfab_Scene2" unique_id=779059258]
+transform = Transform3D(0.1958847, 0, 0.0008134679, 0, 0.19588639, 0, -0.0008134679, 0, 0.1958847, -0.024237633, 0.77891636, 0.1404438)
+light_color = Color(0.96572965, 0.53636914, 0.29418823, 1)
+light_energy = 16.0
+shadow_enabled = true
+shadow_reverse_cull_face = true
+distance_fade_enabled = true
+omni_range = 44.151646
+
+[node name="Котёл" parent="." unique_id=1669682412 instance=ExtResource("59_uit24")]
+transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.025, 106.5141, 26.036734, 40.92805)
+
+[node name="Player" parent="." unique_id=1509679293 instance=ExtResource("60_ruth0")]
+transform = Transform3D(-0.5787659, 0, -0.8154937, 0, 1, 0, 0.8154937, 0, -0.5787659, 81.50107, 2.2066574, 43.42856)
+
+[node name="SnowEmitter" type="GPUParticles3D" parent="." unique_id=612510073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 46.014, 0)
+amount = 50000
+lifetime = 14.0
+visibility_aabb = AABB(-250, 0, -250, 500, -38.3, 500)
+process_material = SubResource("ParticleProcessMaterial_pjyto")
+draw_pass_1 = SubResource("QuadMesh_sm6fg")
+
+[node name="Sketchfab_Scene3" parent="." unique_id=1325326411 instance=ExtResource("64_b17eg")]
+transform = Transform3D(2.69, 0, 0, 0, 2.69, 0, 0, 0, 2.69, 77.62378, 2.0954, 419.50488)
+
+[node name="TemperatureSystem" type="Node" parent="." unique_id=1984080954]
+script = ExtResource("65_ntx8l")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=419790310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.90498, 6.956031, 417.2443)
+billboard = 2
+texture = ExtResource("67_wu3dr")
+
+[node name="Sprite3D" type="Sprite3D" parent="Sprite3D" unique_id=1165721608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.7671537, 0)
+pixel_size = 0.009
+billboard = 1
+texture = SubResource("ViewportTexture_d1i7g")
+
+[node name="SubViewport" type="SubViewport" parent="Sprite3D/Sprite3D" unique_id=41320427]
+disable_3d = true
+transparent_bg = true
+render_target_update_mode = 4
+
+[node name="Label" type="Label" parent="Sprite3D/Sprite3D/SubViewport" unique_id=1886980578]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 48
+text = "Я сразу отдам тебе спиртус 96%, а другое принесёшь сам."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Sprite3D2" type="Sprite3D" parent="." unique_id=1605378384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.69111, 6.956031, 412.48633)
+billboard = 2
+texture = ExtResource("68_cyx1q")
+
+[node name="Sprite3D" type="Sprite3D" parent="Sprite3D2" unique_id=1904186440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.7671537, 0)
+pixel_size = 0.009
+billboard = 1
+texture = SubResource("ViewportTexture_d1i7g")
+
+[node name="SubViewport" type="SubViewport" parent="Sprite3D2/Sprite3D" unique_id=1874883258]
+disable_3d = true
+transparent_bg = true
+render_target_update_mode = 4
+
+[node name="Label" type="Label" parent="Sprite3D2/Sprite3D/SubViewport" unique_id=198919605]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 48
+text = "Я сразу отдам тебе спиртус 96%, а другое принесёшь сам."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Sketchfab_Scene4" parent="." unique_id=277526295 instance=ExtResource("69_0dhbp")]
+transform = Transform3D(4.004498, 0, 3.6301532, 0, 5.404999, 0, -3.6301532, 0, 4.004498, 42.250584, -1.123764, 376.48477)
+
+[node name="Sprite3D" type="Sprite3D" parent="Sketchfab_Scene4" unique_id=2101001544]
+transform = Transform3D(1, 0, 8.940697e-08, 0, 0.9999999, 0, -8.940697e-08, 0, 1, 0, 2.3203578, 0)
+pixel_size = 0.004
+billboard = 1
+texture = SubResource("ViewportTexture_d1i7g")
+
+[node name="SubViewport" type="SubViewport" parent="Sketchfab_Scene4/Sprite3D" unique_id=1171869292]
+disable_3d = true
+transparent_bg = true
+render_target_update_mode = 4
+
+[node name="Label" type="Label" parent="Sketchfab_Scene4/Sprite3D/SubViewport" unique_id=1237219633]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 48
+text = "Я сразу отдам тебе спиртус 96%, а другое принесёшь сам."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

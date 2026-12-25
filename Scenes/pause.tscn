@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://jt7fsyi7nacy"]
 
+[ext_resource type="Script" uid="uid://dfopt0nb10aep" path="res://Scripts/Pause.cs" id="1_5a6ek"]
 [ext_resource type="FontFile" uid="uid://fcmja7wgpv5s" path="res://Fonts/BormusSPDemo-Bold.otf" id="1_l2mpd"]
 [ext_resource type="Texture2D" uid="uid://brbxt11jurjc4" path="res://Textures/pause_screen.jpg" id="1_o80xk"]
 
@@ -29,6 +30,7 @@ offset_right = -1152.0
 offset_bottom = -648.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_5a6ek")
 
 [node name="Label" type="Label" parent="." unique_id=1315390166]
 top_level = true
@@ -56,7 +58,7 @@ position = Vector2(576, 324)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("1_o80xk")
 
-[node name="Button" type="Button" parent="." unique_id=1909969042]
+[node name="Continue" type="Button" parent="." unique_id=1909969042]
 layout_mode = 1
 offset_left = 145.0
 offset_top = 161.0
@@ -70,7 +72,7 @@ theme_override_font_sizes/font_size = 29
 theme_override_styles/normal = SubResource("StyleBoxFlat_ti347")
 text = "Продолжить"
 
-[node name="Button2" type="Button" parent="." unique_id=1103578804]
+[node name="To_main_menu" type="Button" parent="." unique_id=1103578804]
 layout_mode = 0
 offset_left = 145.0
 offset_top = 241.0
@@ -84,7 +86,7 @@ theme_override_font_sizes/font_size = 29
 theme_override_styles/normal = SubResource("StyleBoxFlat_ti347")
 text = "В главное меню"
 
-[node name="Button3" type="Button" parent="." unique_id=1205676939]
+[node name="Exit" type="Button" parent="." unique_id=1205676939]
 layout_mode = 0
 offset_left = 145.0
 offset_top = 387.13

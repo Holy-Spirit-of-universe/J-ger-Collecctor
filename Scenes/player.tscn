@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://c88m2n2ka3psk"]
+
+[ext_resource type="Script" uid="uid://dsfsi2drl6fbd" path="res://Scripts/Player.cs" id="1_cvnsp"]
+[ext_resource type="PackedScene" uid="uid://ds7ou1pbqkm5k" path="res://3D-2D models/anime_girl.glb" id="1_v0iea"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1sh8u"]
+radius = 1.453125
+height = 11.103699
+
+[node name="Player" type="CharacterBody3D" unique_id=1509679293 groups=["player"]]
+script = ExtResource("1_cvnsp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1059242295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.54038, 0)
+shape = SubResource("CapsuleShape3D_1sh8u")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=721363186]
+transform = Transform3D(-0.9999939, 0, 0.0034907667, 0, 1, 0, -0.0034907667, 0, -0.9999939, 0, 9.7124195, 0.77127576)
+cull_mask = 1047553
+fov = 54.980736
+
+[node name="anime_girl" parent="." unique_id=328346575 instance=ExtResource("1_v0iea")]
+transform = Transform3D(8.4, 0, 0, 0, 8.4, 0, 0, 0, 8.4, 0, 0, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=1548827745]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 9.86935, 0)
+spring_length = 6.4
+margin = 0.1
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=1486701188]
+cull_mask = 1047555
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1637821718]
+
+[node name="TempBar" type="ProgressBar" parent="HUD" unique_id=710777817]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -314.0
+offset_top = -59.0
+grow_horizontal = 0
+grow_vertical = 0
+min_value = 25.0
+max_value = 40.0
+value = 40.0
+show_percentage = false
+
+[node name="TempLabel" type="Label" parent="HUD/TempBar" unique_id=1136313442]
+layout_mode = 0
+offset_right = 314.0
+offset_bottom = 59.0
+text = "40°C"
+horizontal_alignment = 1
+vertical_alignment = 1

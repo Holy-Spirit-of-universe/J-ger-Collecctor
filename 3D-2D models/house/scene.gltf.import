@@ -39,7 +39,34 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"nodes": {
+"PATH:Sketchfab_model/c22384febd454fca989caf3fb61ab872_fbx/RootNode/box/Box260/Box260_08 - Default_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/c22384febd454fca989caf3fb61ab872_fbx/RootNode/broke/stair001/stair001_04 - Default_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/c22384febd454fca989caf3fb61ab872_fbx/RootNode/cylinder/Cylinder152/Cylinder152_02 - Default_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/c22384febd454fca989caf3fb61ab872_fbx/RootNode/grass/Object007/Object007_07 - Default_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/c22384febd454fca989caf3fb61ab872_fbx/RootNode/kontur/Box486/Box486_09 - Default_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/c22384febd454fca989caf3fb61ab872_fbx/RootNode/krisha/krisha001/krisha001_03 - Default_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/c22384febd454fca989caf3fb61ab872_fbx/RootNode/pol001/pol001_10 - Default_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/c22384febd454fca989caf3fb61ab872_fbx/RootNode/wall/1floor001/1floor001_05 - Default_0": {
+"generate/physics": true
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1
