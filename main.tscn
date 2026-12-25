@@ -65,10 +65,16 @@
 [ext_resource type="PackedScene" uid="uid://c88m2n2ka3psk" path="res://Scenes/player.tscn" id="60_ruth0"]
 [ext_resource type="Script" uid="uid://cngtxx4mclxto" path="res://Scripts/WarmZone.cs" id="62_uatky"]
 [ext_resource type="PackedScene" uid="uid://dbn8mg6fbelcd" path="res://3D-2D models/japanese_winter/scene.gltf" id="64_b17eg"]
+[ext_resource type="Script" uid="uid://djj2blxpg7qmr" path="res://Scripts/Cauldron.cs" id="64_c2n8d"]
 [ext_resource type="Script" uid="uid://dm5m1op4twyx4" path="res://Scripts/TemperatureSystem.cs" id="65_ntx8l"]
 [ext_resource type="Texture2D" uid="uid://dwpwy4y86hg51" path="res://3D-2D models/Iory.png" id="67_wu3dr"]
 [ext_resource type="Texture2D" uid="uid://dmv032rhepcgq" path="res://3D-2D models/Kohey.png" id="68_cyx1q"]
 [ext_resource type="PackedScene" uid="uid://0dnnmi3livl" path="res://3D-2D models/femme_soule.glb" id="69_0dhbp"]
+[ext_resource type="PackedScene" uid="uid://dx8ohn18kcakv" path="res://3D-2D models/blueberries.glb" id="70_cyx1q"]
+[ext_resource type="PackedScene" uid="uid://bww7ck46dsk0s" path="res://3D-2D models/licorice__root__bundle_0218075714_texture_obj.glb" id="71_0dhbp"]
+[ext_resource type="Script" uid="uid://dx7yddgu75hj2" path="res://Scripts/Ingredient.cs" id="71_34ol3"]
+[ext_resource type="PackedScene" uid="uid://b03oqc783j31p" path="res://3D-2D models/mugwort_ingredient.glb" id="72_jx0wj"]
+[ext_resource type="Script" uid="uid://bdpij468x0tyv" path="res://Scripts/IngredientManager.cs" id="74_c2n8d"]
 
 [sub_resource type="Gradient" id="Gradient_sm6fg"]
 offsets = PackedFloat32Array(0, 0.15, 0.35, 0.5, 0.65, 0.8, 1)
@@ -228,6 +234,9 @@ size = Vector3(1810.7522, 4339.2466, 470.2355)
 [sub_resource type="BoxShape3D" id="BoxShape3D_wi8x2"]
 size = Vector3(8.213753, 8.56237, 6.53389)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_lhiel"]
+size = Vector3(175.07225, 120.98529, 152.05154)
+
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pjyto"]
 emission_shape = 3
 emission_box_extents = Vector3(500, 1, 500)
@@ -253,8 +262,26 @@ billboard_keep_scale = true
 material = SubResource("StandardMaterial3D_6t5aa")
 size = Vector2(0.1, 0.1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_jx0wj"]
+size = Vector3(0.033927917, 0.004213333, 0.020526886)
+
 [sub_resource type="ViewportTexture" id="ViewportTexture_d1i7g"]
 viewport_path = NodePath("Sprite3D/Sprite3D/SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_jx0wj"]
+viewport_path = NodePath("Sprite3D2/Sprite3D/SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_0dhbp"]
+viewport_path = NodePath("Sketchfab_Scene4/Sprite3D/SubViewport")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jwaa7"]
+size = Vector3(1, 1.2011719, 1.0828857)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m3p5b"]
+size = Vector3(2.372078, 2.0767212, 1.9226074)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ti347"]
+size = Vector3(3.171692, 3.0664673, 3.222229)
 
 [node name="Main" type="Node3D" unique_id=1921703618]
 script = ExtResource("1_pjyto")
@@ -341,9 +368,16 @@ omni_range = 44.151646
 
 [node name="Котёл" parent="." unique_id=1669682412 instance=ExtResource("59_uit24")]
 transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.025, 106.5141, 26.036734, 40.92805)
+script = ExtResource("64_c2n8d")
+
+[node name="Area3D" type="Area3D" parent="Котёл" unique_id=1867223084]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Котёл/Area3D" unique_id=1843323692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.779297, 59.992554, -6.20459)
+shape = SubResource("BoxShape3D_lhiel")
 
 [node name="Player" parent="." unique_id=1509679293 instance=ExtResource("60_ruth0")]
-transform = Transform3D(-0.5787659, 0, -0.8154937, 0, 1, 0, 0.8154937, 0, -0.5787659, 81.50107, 2.2066574, 43.42856)
+transform = Transform3D(-0.62673545, 0, -0.7792321, 0, 1, 0, 0.7792321, 0, -0.62673545, 122.04219, 24.696709, 33.38888)
 
 [node name="SnowEmitter" type="GPUParticles3D" parent="." unique_id=612510073]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 46.014, 0)
@@ -355,6 +389,15 @@ draw_pass_1 = SubResource("QuadMesh_sm6fg")
 
 [node name="Sketchfab_Scene3" parent="." unique_id=1325326411 instance=ExtResource("64_b17eg")]
 transform = Transform3D(2.69, 0, 0, 0, 2.69, 0, 0, 0, 2.69, 77.62378, 2.0954, 419.50488)
+
+[node name="WarmZone" type="Area3D" parent="Sketchfab_Scene3" unique_id=1447804708]
+transform = Transform3D(-7.438221e-05, 0, 1701.6667, 0, 1701.6667, 0, -1701.6667, 0, -7.438221e-05, -28.847141, 0, -71.34167)
+script = ExtResource("62_uatky")
+TempSystemPath = NodePath("../../TemperatureSystem")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene3/WarmZone" unique_id=1797348251]
+transform = Transform3D(1, 0, -3.5527137e-15, 0, 1, 0, 3.5527137e-15, 0, 1, -0.03315305, 0.0013029682, 0.014894483)
+shape = SubResource("BoxShape3D_jx0wj")
 
 [node name="TemperatureSystem" type="Node" parent="." unique_id=1984080954]
 script = ExtResource("65_ntx8l")
@@ -384,7 +427,7 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 48
-text = "Я сразу отдам тебе спиртус 96%, а другое принесёшь сам."
+text = "Я сразу отдам тебе 96% спиртус, а также скажу, что на дальней полянке за твоим домом есть черника"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
@@ -398,7 +441,7 @@ texture = ExtResource("68_cyx1q")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.7671537, 0)
 pixel_size = 0.009
 billboard = 1
-texture = SubResource("ViewportTexture_d1i7g")
+texture = SubResource("ViewportTexture_jx0wj")
 
 [node name="SubViewport" type="SubViewport" parent="Sprite3D2/Sprite3D" unique_id=1874883258]
 disable_3d = true
@@ -414,7 +457,7 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 48
-text = "Я сразу отдам тебе спиртус 96%, а другое принесёшь сам."
+text = "Полынь лежала совсем рядом, посмотри внимательнее"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
@@ -426,7 +469,7 @@ transform = Transform3D(4.004498, 0, 3.6301532, 0, 5.404999, 0, -3.6301532, 0, 4
 transform = Transform3D(1, 0, 8.940697e-08, 0, 0.9999999, 0, -8.940697e-08, 0, 1, 0, 2.3203578, 0)
 pixel_size = 0.004
 billboard = 1
-texture = SubResource("ViewportTexture_d1i7g")
+texture = SubResource("ViewportTexture_0dhbp")
 
 [node name="SubViewport" type="SubViewport" parent="Sketchfab_Scene4/Sprite3D" unique_id=1171869292]
 disable_3d = true
@@ -442,7 +485,43 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 48
-text = "Я сразу отдам тебе спиртус 96%, а другое принесёшь сам."
+text = "Один из ингридиентов лежит под горой рядом с нашим домом под снегом"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
+
+[node name="Sketchfab_Scene5" parent="." unique_id=1900968829 instance=ExtResource("70_cyx1q")]
+transform = Transform3D(2.005, 0, 0, 0, 2.005, 0, 0, 0, 2.005, 260.16336, 2.1334789, -248.0511)
+script = ExtResource("71_34ol3")
+Type = 1
+
+[node name="Area3D" type="Area3D" parent="Sketchfab_Scene5" unique_id=199514842]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene5/Area3D" unique_id=1300234597]
+transform = Transform3D(0.9999975, 0, 0, 0, 0.9999975, 0, 0, 0, 0.9999975, 0, 0.10058582, 0.04144287)
+shape = SubResource("BoxShape3D_jwaa7")
+
+[node name="Sketchfab_Scene6" parent="." unique_id=859098414 instance=ExtResource("71_0dhbp")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 102.418816, 4.464965, 655.81415)
+script = ExtResource("71_34ol3")
+Type = 2
+
+[node name="Area3D" type="Area3D" parent="Sketchfab_Scene6" unique_id=2110262157]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene6/Area3D" unique_id=512105520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21273041, 0.5383606, -0.4432373)
+shape = SubResource("BoxShape3D_m3p5b")
+
+[node name="Sketchfab_Scene7" parent="." unique_id=1033499548 instance=ExtResource("72_jx0wj")]
+transform = Transform3D(0.9785151, 0, -0.20617533, 0, 1, 0, 0.20617533, 0, 0.9785151, 155.57567, 1.5244665, 58.19339)
+script = ExtResource("71_34ol3")
+
+[node name="Area3D" type="Area3D" parent="Sketchfab_Scene7" unique_id=2035956771]
+transform = Transform3D(0.9856487, 0, 0.16881032, 0, 1, 0, -0.16881032, 0, 0.9856487, -26.78543, 0.73043513, -30.639664)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene7/Area3D" unique_id=621872188]
+transform = Transform3D(0.99998695, 0, -7.4505806e-08, 0, 1, 0, 7.4505806e-08, 0, 0.99998695, 0.8411865, 0.51956177, -0.9610939)
+shape = SubResource("BoxShape3D_ti347")
+
+[node name="IngredientManager" type="Node" parent="." unique_id=1614471723]
+script = ExtResource("74_c2n8d")

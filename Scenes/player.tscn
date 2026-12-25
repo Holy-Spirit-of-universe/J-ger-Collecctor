@@ -54,3 +54,22 @@ offset_bottom = 59.0
 text = "40°C"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AllIngredientsHint" type="Control" parent="HUD" unique_id=1433128703]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="HUD/AllIngredientsHint" unique_id=1263884631]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="HUD/AllIngredientsHint/Panel" unique_id=623617736]
+layout_mode = 2
+text = "Все ингредиенты собраны
+Подойдите к котлу и нажмите E"

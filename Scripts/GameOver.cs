@@ -29,7 +29,7 @@ public partial class GameOver : Control
         {
             SetProcess(false);
 			GetTree().Paused = false;
-            GetTree().ReloadCurrentScene();
+            GetTree().Quit();
         }
     }
 }
